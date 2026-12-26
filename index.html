@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<title>Uli</title>
+<style>
+:root{--bg:#f7f1e5;--surface:#fff;--border:#eadfc9;--sep:#f0e6d2;--ink:#3b2f23;--muted:#7a6a55;--faint:#9a8a72;--brand:#b4552d;--soft:#faf0e2;--good:#7c8a2e;--goodbg:#e9e4c8;--goodink:#5c6420;--warnbg:#fdf3e7;--warnb:#f0d3ae;--warnink:#9a4a1e;--alert:#b3261e;--alertsoft:#fbe9e7;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:430px;margin:auto;padding:22px 20px calc(96px + env(safe-area-inset-bottom))}
+svg{width:22px;height:22px;flex:none}
+h1,h2{font-family:var(--serif);font-weight:600}
+h1{font-size:42px;line-height:1.05}
+h2{font-size:21px;margin:22px 0 10px}
+h2 span{font:700 12px -apple-system,sans-serif;color:var(--brand);letter-spacing:.06em;margin-left:8px}
+a{color:var(--brand);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.hero{display:flex;gap:16px;align-items:center;position:relative}
+.hero img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.hero p{color:var(--muted);font-size:13.5px;max-width:230px}
+.lock{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:#fff;display:grid;place-items:center;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2px 16px}
+.row{display:flex;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--sep);padding:13px 0}
+.row:last-child{border:0}
+.box{width:24px;height:24px;border-radius:8px;border:2px solid #c9b48c;flex:none;display:grid;place-items:center;color:#fff}
+.box svg{width:16px;height:16px;visibility:hidden}
+.row b{display:block;font-size:15.5px}
+.row small{color:var(--muted);font-size:13.5px}
+.row time{margin-left:auto;color:var(--brand);font-weight:700;font-size:13px}
+[aria-pressed=true] .box{background:var(--good);border-color:var(--good)}
+[aria-pressed=true] .box svg{visibility:visible}
+[aria-pressed=true] b{text-decoration:line-through;color:var(--faint)}
+.warn{background:var(--warnbg);border:1px solid var(--warnb);border-radius:18px;padding:14px 16px}
+.warn p+p{margin-top:8px}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:12px 0;margin-top:8px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:8px 12px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px}
+nav button{flex:1;max-width:140px;border:0;background:none;border-radius:14px;padding:6px;font-size:12px;font-weight:600;color:var(--muted);display:grid;justify-items:center;gap:2px}
+nav .on{background:var(--soft);color:var(--brand)}
+nav .sos{color:var(--alert)}
+nav .sos.on{background:var(--alertsoft)}
+#gate{min-height:80vh;display:grid;align-content:center;justify-items:center;text-align:center;gap:14px}
+#gate .mark{width:72px;height:72px;border-radius:50%;background:var(--soft);color:var(--brand);display:grid;place-items:center}
+#gate .mark svg{width:36px;height:36px}
+#gate form{display:grid;gap:12px;width:100%;text-align:left;margin-top:8px}
+#gate input[type=password]{font:inherit;width:100%;padding:14px;border-radius:16px;border:1px solid var(--border);background:#fff}
+#gate label{display:flex;gap:10px;align-items:center;color:var(--muted);font-size:13.5px;min-height:44px}
+#gate input[type=checkbox]{width:20px;height:20px;accent-color:var(--brand)}
+.main{background:var(--brand);color:#fff;border:0;border-radius:16px;padding:15px;font-weight:700}
+#err{color:var(--warnink);min-height:1.4em}
+.card.pad{padding:14px 16px;margin-bottom:10px}
+.item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--sep)}.item:last-child{border:0}
+.tile{width:42px;height:42px;border-radius:12px;background:#f3ead8;display:grid;place-items:center;color:var(--brand);flex:none}
+.card.pad>b,.card.pad>small{display:block}
+.item small,.card small{display:block;color:var(--muted);font-size:13.5px}
+ul{padding-left:18px}
+.head{background:var(--alert);color:#fff;border-radius:18px;padding:18px}.head h2{margin:0 0 6px;font-size:26px}
+.call{display:flex;gap:12px;align-items:center;background:var(--alert);color:#fff;border-radius:16px;padding:16px;margin-top:12px;text-decoration:none}
+.call small{display:block;font-weight:400}
+label.f{display:block;font-size:13px;color:var(--muted);margin-top:12px}
+.in{font:inherit;width:100%;padding:11px;border:1px solid var(--border);border-radius:12px;background:#fff;color:var(--ink);margin-top:4px}
+.btn{background:#fff;border:1px solid var(--border);border-radius:999px;padding:9px 14px;min-height:44px}
+.btn.on{background:var(--ink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+ <div id="gate">
+  <div class="mark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10V4.5L10 7h4l4-2.5V10a7 7 0 1 1-12 0Z"/><path d="M9.5 13.5v.3M14.5 13.5v.3M11 16.5c.6.5 1.4.5 2 0"/></svg></div>
+  <h1>Uli</h1>
+  <form id="f">
+   <input id="pw" type="password" placeholder="Contrasenya" aria-label="Contrasenya" autocomplete="current-password" required>
+   <label><input id="keep" type="checkbox" checked> Recorda'm en aquest mòbil (30 dies)</label>
+   <button class="main" id="go">Entrar</button>
+  </form>
+  <p id="err" role="alert"></p>
+  <button class="link" id="setup" hidden>Configurar l'app</button>
+ </div>
+ <div id="app" hidden></div>
+ <p id="msg" role="alert" style="color:var(--warnink);margin-top:12px"></p>
+</main>
+<nav hidden></nav>
+<script>
+
+const ICON = {sol:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>`, cor:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C6 16.5 3.5 13.2 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 3.6-2.5 6.9-8.5 10.9Z"/></svg>`, alerta:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 20H3Z"/><path d="M12 10v4.2M12 17.2v.3"/></svg>`, cadenat:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`, fet:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 7"/></svg>`, bol:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c1-1.6 3-1.6 4 0M13 7c1-1.6 3-1.6 4 0"/></svg>`, llauna:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="6" ry="2.4"/><path d="M6 6v12c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V6"/></svg>`, telefon:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>`};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+let D = null, tab = "avui";
+
+/* Clau recordada: es desa la clau (no extraïble), mai la contrasenya */
+const db = () => new Promise((ok, ko) => { const r = indexedDB.open("uli",1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
+async function store(op, val) {
+  try {
+    const s = (await db()).transaction("k","readwrite").objectStore("k");
+    const r = op === "get" ? s.get("cures") : op === "put" ? s.put(val,"cures") : s.delete("cures");
+    return await new Promise(ok => { r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); });
+  } catch { return null; }
+}
+async function paquet() {
+  if (!onPages) { const l = localStorage.getItem("uli_cures_prova"); if (l) return JSON.parse(l); if (window.PAQUET) return window.PAQUET; }
+  const r = await fetch("cures.json", {cache:"no-store"});
+  if (!r.ok) throw new Error("Encara no hi ha contingut publicat.");
+  return r.json();
+}
+async function derive(pass, p) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(p.salt), iterations:p.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+}
+const decrypt = async (key, p) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(p.iv)}, key, unb64(p.data))));
+
+$("f").onsubmit = async e => {
+  e.preventDefault(); $("err").textContent = ""; $("go").disabled = true; $("go").textContent = "Obrint…";
+  try {
+    const p = await paquet(), key = await derive($("pw").value, p);
+    D = await decrypt(key, p);
+    if ($("keep").checked) await store("put", {key, salt:p.salt, fins:Date.now()+30*864e5}); else await store("del");
+    $("pw").value = ""; show();
+  } catch (x) {
+    await new Promise(r => setTimeout(r, 800));
+    $("err").textContent = x.name === "OperationError" ? "Contrasenya incorrecta" : "No s'ha pogut obrir. Torna-ho a provar.";
+  }
+  $("go").disabled = false; $("go").textContent = "Entrar";
+};
+
+(async () => {
+  try { await paquet(); } catch { $("setup").hidden = false; }
+  const s = await store("get");
+  if (!s || s.fins < Date.now()) return s && store("del");
+  try { const p = await paquet(); if (p.salt === s.salt) { D = await decrypt(s.key, p); show(); } } catch {}
+})();
+
+function edat(iso) {
+  const b = new Date(iso), n = new Date();
+  let m = (n.getFullYear()-b.getFullYear())*12 + n.getMonth()-b.getMonth() - (n.getDate()<b.getDate());
+  const y = Math.floor(m/12); m %= 12;
+  return [y && y+(y>1?" anys":" any"), m && m+(m>1?" mesos":" mes")].filter(Boolean).join(" i ");
+}
+const avui = () => new Date().toLocaleDateString("sv");
+function fets() { try { const v = JSON.parse(localStorage.getItem("uli_rutina")); return v.dia === avui() ? v.ids : []; } catch { return []; } }
+
+function viewAvui() {
+  const g = D.gat, done = fets();
+  return `<div class="hero">${D.foto ? `<img src="${esc(D.foto)}" alt="${esc(g.nom)}">` : ""}<div><h1>${esc(g.nom)}</h1>
+    <p>${edat(g.naixement)} · ${esc(g.sexe)} esterilitzat<br>Actualitzat el ${new Date(D.actualitzat).toLocaleDateString("ca",{day:"numeric",month:"long"})}</p></div>
+    <button class="lock" data-go="historial" aria-label="Historial">${ICON.cadenat}</button></div>
+  <h2>Rutina d'avui<span>${D.rutina.filter(r => done.includes(r.id)).length} DE ${D.rutina.length}</span></h2>
+  <div class="card">${D.rutina.map(r => `<button class="row" data-id="${esc(r.id)}" aria-pressed="${done.includes(r.id)}"><span class="box">${ICON.fet}</span><span><b>${esc(r.titol)}</b><small>${esc(r.detall)}</small></span>${r.hora ? `<time>${esc(r.hora)}</time>` : ""}</button>`).join("")}</div>
+  <h2>Compte amb</h2>
+  <div class="warn">${D.compteAmb.map(c => `<p>${esc(c.text)}${c.enllac ? ` <a href="${esc(c.enllac)}" target="_blank" rel="noopener noreferrer">${esc(c.etiqueta)}</a>` : ""}</p>`).join("")}</div>
+  <button class="link" data-go="lock">Bloquejar l'app</button>`;
+}
+
+const ul = a => a?.length ? `<div class="card pad"><ul>${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+const sec = (t, html) => html ? `<h2>${t}</h2>${html}` : "";
+const ext = (url, text) => /^https:\/\//.test(url||"") ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(text)}</a>` : "";
+function viewCuidar() {
+  const prod = D.productes.map(p => `<div class="item"><span class="tile">${p.grup === "Premis" ? ICON.cor : /pinso/i.test(p.grup) ? ICON.bol : ICON.llauna}</span><div><b>${esc(p.nom)}</b><small>${esc(p.grup)}${p.detall ? " · "+esc(p.detall) : ""}</small>${ext(p.enllac,"On comprar-lo")}</div></div>`).join("");
+  const com = [["Li agrada",D.comEs.agrada],["No li agrada",D.comEs.noAgrada],["S'amaga a",D.comEs.amagatalls]].filter(x => x[1]);
+  return sec("Menjar", prod && `<div class="card">${prod}</div>`) + sec("On són les coses", ul(D.on)) + sec("Aigua", ul(D.aigua)) + sec("Sorra", ul(D.sorra))
+    + sec("Com és", com.length ? `<div class="card pad">${com.map(x => `<p><b>${x[0]}:</b> ${esc(x[1])}</p>`).join("")}</div>` : "")
+    + sec("Plantes tòxiques", ul(D.plantes));
+}
+function viewSos() {
+  const e = D.emergencia;
+  const call = (c, t) => c?.telefon ? `<a class="call" href="tel:${esc(c.telefon.replace(/[^\d+]/g,""))}">${ICON.telefon}<span><b>${t}</b><small>${esc([c.nom,c.telefon].filter(Boolean).join(" · "))}</small></span></a>` : "";
+  return `<div class="head"><h2>Emergència</h2><p>${esc(e.essencial)}${e.transporti ? "<br>Transportí: "+esc(e.transporti) : ""}</p></div>`
+    + call(e.veterinari,"Trucar al veterinari") + call(e.urgencies,"Urgències 24 h") + call(e.contacte,"Trucar al contacte") + sec("Quan preocupar-se", ul(e.preocupa));
+}
+
+/* ===== Zona privada: historial i edició ===== */
+const onPages = location.hostname.endsWith(".github.io");
+const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1] || location.hostname;
+const API = `https://api.github.com/repos/${owner}/${repo}`;
+const TIPUS = ["Veterinari","Vacuna","Desparasitació","Pes","Medicació","Document","Nota"];
+let pass = "", token = "", entries = [], filter = "Tot", draft = null;
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const say = t => $("msg").textContent = t || "";
+const b64 = a => { let s = ""; new Uint8Array(a).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+async function seal(obj, pw) {
+  const p = {v:1, iter:600000, salt:b64(crypto.getRandomValues(new Uint8Array(16))), iv:b64(crypto.getRandomValues(new Uint8Array(12)))};
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
+  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(p.salt), iterations:p.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt"]);
+  p.data = b64(await crypto.subtle.encrypt({name:"AES-GCM", iv:unb64(p.iv)}, key, new TextEncoder().encode(JSON.stringify(obj))));
+  return p;
+}
+/* l'historial antic no desava "iter" */
+const unseal = async (p, pw) => decrypt(await derive(pw, {iter:600000, ...p}), p);
+const gh = (path, opts = {}) => fetch(API+path, {cache:"no-store", ...opts, headers:{Accept:"application/vnd.github+json", ...(token && {Authorization:"Bearer "+token})}});
+async function readFile(name) {
+  if (!onPages) return {text: localStorage.getItem(name === "cures.json" ? "uli_cures_prova" : "uli_prova")};
+  const r = token ? await gh("/contents/"+name) : await fetch(name, {cache:"no-store"});
+  if (r.status === 404) return {text:null};
+  if (!r.ok) throw new Error("No s'ha pogut llegir ("+r.status+")");
+  if (!token) return {text: await r.text()};
+  const j = await r.json();
+  const raw = j.content ? atob(j.content.replace(/\s/g,"")) : await (await fetch(name, {cache:"no-store"})).text();
+  return {text: raw, sha: j.sha};
+}
+async function writeFile(name, obj, sha) {
+  const text = JSON.stringify(obj);
+  if (!onPages) return localStorage.setItem(name === "cures.json" ? "uli_cures_prova" : "uli_prova", text);
+  const r = await gh("/contents/"+name, {method:"PUT", body:JSON.stringify({message:"Actualització", content:btoa(text), sha})});
+  if (!r.ok) throw new Error("No s'ha pogut desar ("+r.status+"). Revisa la clau.");
+}
+async function saveHist(change) {
+  if (onPages && !token) throw new Error("Primer activa l'edició en aquest mòbil.");
+  const cur = await readFile("historial.json");
+  const list = change(cur.text ? await unseal(JSON.parse(cur.text), pass) : []);
+  await writeFile("historial.json", await seal(list, pass), cur.sha);
+  entries = list;
+}
+async function run(button, fn) {
+  say(""); button.disabled = true;
+  try { await fn(); } catch (e) { say(e.name === "OperationError" ? "Contrasenya incorrecta" : e.message); }
+  button.disabled = false;
+}
+const field = (label, input) => { input.classList.add("in"); return el("label",{className:"f"}, label, input); };
+const button = (text, fn, cls = "btn") => { const b = el("button",{type:"button",className:cls,textContent:text}); b.onclick = () => run(b, fn); return b; };
+const back = () => button("‹ Enrere", async () => { if (!D?.gat) return location.reload(); tab = "avui"; show(); }, "link");
+const screen = (...n) => $("app").replaceChildren(...n);
+
+async function priv() {
+  if (pass) return histView();
+  screen(back(), el("h2",{textContent:"Zona privada"}));
+  const exists = !!(await readFile("historial.json")).text;
+  const p = el("input",{type:"password",required:true}), p2 = el("input",{type:"password"});
+  const ok = el("button",{className:"main",textContent: exists ? "Obrir" : "Crear", style:"width:100%;margin-top:14px"});
+  const f = el("form",{}, field(exists ? "La teva contrasenya (la de l'historial)" : "Crea la teva contrasenya (12 caràcters o més; no es pot recuperar)", p));
+  if (!exists) f.append(field("Repeteix-la", p2));
+  f.append(ok);
+  f.onsubmit = ev => { ev.preventDefault(); run(ok, async () => {
+    if (!exists && (p.value.length < 12 || p.value !== p2.value)) throw new Error("Han de coincidir i tenir 12 caràcters o més.");
+    const cur = await readFile("historial.json");
+    entries = cur.text ? await unseal(JSON.parse(cur.text), p.value) : [];
+    pass = p.value;
+    const saved = localStorage.getItem("uli_clau");
+    if (saved) try { token = await unseal(JSON.parse(saved), pass); } catch { token = ""; }
+    histView();
+  }); };
+  $("app").append(f);
+}
+
+function histView() {
+  const d = s => s.split("-").reverse().join("/");
+  const nodes = [back(), el("h2",{textContent:"Historial"})];
+  if (!onPages) nodes.push(el("p",{textContent:"Mode de prova: es desa només en aquest navegador."}));
+  nodes.push(el("div",{className:"chips"}, button("+ Afegir", async () => entryForm()), button("Editar les cures", async () => editCures())));
+  nodes.push(el("div",{className:"chips"}, ...["Tot",...TIPUS].map(t => button(t, async () => { filter = t; histView(); }, "btn"+(t===filter?" on":"")))));
+  const list = entries.filter(x => filter==="Tot" || x.type===filter || (filter==="Pes" && x.kg)).sort((a,b) => b.date.localeCompare(a.date));
+  if (!list.length) nodes.push(el("p",{textContent:"Encara no hi ha entrades."}));
+  for (const x of list) {
+    const c = el("div",{className:"card pad"}, el("small",{textContent:d(x.date)+" · "+x.type}), el("b",{textContent:x.title}));
+    if (x.notes) c.append(el("p",{textContent:x.notes}));
+    if (x.kg) c.append(el("p",{textContent:x.kg+" kg"}));
+    if (x.next) c.append(el("small",{textContent:"Pròxima: "+d(x.next)}));
+    c.append(button("Editar", async () => entryForm(x), "link"), " ", button("Esborrar", async () => { if (confirm("Esborrar aquesta entrada?")) { await saveHist(l => l.filter(y => y.id !== x.id)); histView(); } }, "link"));
+    nodes.push(c);
+  }
+  const file = el("input",{type:"file",accept:".json",hidden:true});
+  file.onchange = () => run(file, async () => {
+    const inn = await unseal(JSON.parse(await file.files[0].text()), pass);
+    await saveHist(l => [...l.filter(a => !inn.some(b => b.id === a.id)), ...inn]); histView();
+  });
+  nodes.push(el("div",{className:"chips"}, button("Exportar còpia", async () => {
+    el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(await seal(entries, pass))])), download:"uli-historial-copia.json"}).click();
+  }), button("Importar còpia", async () => file.click()), file));
+  if (onPages && !token) {
+    const t = el("input",{type:"password",autocomplete:"off"});
+    nodes.push(field("Clau d'accés de GitHub (per poder desar)", t), button("Activar l'edició", async () => {
+      token = t.value.trim();
+      if (!(await gh("")).ok) { token = ""; throw new Error("La clau no funciona amb aquest repositori."); }
+      localStorage.setItem("uli_clau", JSON.stringify(await seal(token, pass))); histView();
+    }));
+  }
+  screen(...nodes);
+}
+
+function entryForm(x = {}) {
+  const type = el("select",{}, ...TIPUS.map(t => el("option",{textContent:t}))); type.value = x.type || "Veterinari";
+  const date = el("input",{type:"date",required:true,value:x.date || avui()}), title = el("input",{required:true,value:x.title||""});
+  const notes = el("textarea",{rows:3,value:x.notes||""}), kg = el("input",{type:"number",step:"0.01",min:"0",value:x.kg||""}), next = el("input",{type:"date",value:x.next||""});
+  const ok = el("button",{className:"main",textContent:"Desar",style:"width:100%;margin-top:14px"});
+  const f = el("form",{}, field("Tipus",type), field("Data",date), field("Què",title), field("Notes",notes), field("Pes en kg (opcional)",kg), field("Pròxima data (opcional)",next), ok);
+  f.onsubmit = ev => { ev.preventDefault(); run(ok, async () => {
+    const item = {id:x.id || crypto.randomUUID(), type:type.value, date:date.value, title:title.value, notes:notes.value, kg:kg.value, next:next.value};
+    await saveHist(l => [...l.filter(y => y.id !== item.id), item]); histView();
+  }); };
+  screen(button("‹ Historial", async () => histView(), "link"), f);
+}
+
+const lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
+function editCures() {
+  const c = draft || (D?.gat ? structuredClone(D) : null);
+  const top = [button("‹ Historial", async () => { draft = null; histView(); }, "link"), el("h2",{textContent:"Editar les cures"})];
+  if (!c) {
+    const file = el("input",{type:"file",accept:".json"});
+    file.onchange = () => run(file, async () => { const j = JSON.parse(await file.files[0].text()); if (!j.gat || !j.rutina) throw new Error("Aquest fitxer no és el de contingut."); draft = j; editCures(); });
+    return screen(...top, field("Primer cop: tria el fitxer uli-contingut.json", file));
+  }
+  const apply = [], nodes = [...top];
+  const add = (label, value, set, rows) => {
+    const i = el(rows ? "textarea" : "input", {value:value || ""}); if (rows) i.rows = rows;
+    nodes.push(field(label + (value ? "" : " · falta omplir"), i)); apply.push(() => set(i.value.trim()));
+  };
+  const list = (label, a, set) => add(label+" (una per línia)", a.join("\n"), v => set(lines(v)), Math.max(3, a.length+1));
+  c.rutina.forEach(r => add(r.titol, r.detall, v => r.detall = v, 2));
+  add("Hora del menjar humit", c.rutina[0].hora, v => c.rutina[0].hora = v || null);
+  list("Productes: grup | nom | detall | enllaç", c.productes.map(p => [p.grup,p.nom,p.detall,p.enllac].map(x => x||"").join(" | ")),
+    a => c.productes = a.map(l => { const [grup,nom,detall,enllac] = l.split("|").map(x => x.trim()); return {grup,nom:nom||grup,detall,enllac}; }));
+  list("On són les coses", c.on, v => c.on = v); list("Aigua", c.aigua, v => c.aigua = v); list("Sorra", c.sorra, v => c.sorra = v);
+  list("Compte amb: text | enllaç", c.compteAmb.map(x => x.enllac ? x.text+" | "+x.enllac : x.text),
+    a => c.compteAmb = a.map(l => { const [text,enllac] = l.split("|").map(x => x.trim()); return enllac ? {text,enllac,etiqueta:"Veure quines són"} : {text}; }));
+  list("Plantes tòxiques", c.plantes, v => c.plantes = v);
+  add("Li agrada", c.comEs.agrada, v => c.comEs.agrada = v); add("No li agrada", c.comEs.noAgrada, v => c.comEs.noAgrada = v); add("S'amaga a", c.comEs.amagatalls, v => c.comEs.amagatalls = v);
+  const e = c.emergencia;
+  for (const [k,t] of [["veterinari","Veterinari"],["urgencies","Urgències 24 h"],["contacte","El teu contacte"]]) {
+    e[k] = e[k] || {}; add(t+": nom", e[k].nom, v => e[k].nom = v); add(t+": telèfon", e[k].telefon, v => e[k].telefon = v);
+  }
+  add("L'essencial en una emergència", e.essencial, v => e.essencial = v);
+  add("On és el transportí", e.transporti, v => e.transporti = v); list("Quan preocupar-se", e.preocupa, v => e.preocupa = v);
+  const pw = el("input",{type:"password"});
+  nodes.push(field("Contrasenya del cuidador (16 caràcters o més)", pw), el("div",{className:"chips"}, button("Xifrar i publicar", async () => {
+    if (pw.value.length < 16) throw new Error("La contrasenya del cuidador ha de tenir 16 caràcters o més.");
+    if (pw.value === pass) throw new Error("Ha de ser diferent de la teva.");
+    if (onPages && !token) throw new Error("Primer activa l'edició a l'Historial.");
+    apply.forEach(f => f()); c.actualitzat = avui();
+    const cur = await readFile("cures.json");
+    if (cur.text) { let same = true; try { await unseal(JSON.parse(cur.text), pw.value); } catch { same = false; }
+      if (!same && !confirm("No és la contrasenya actual del cuidador. Vols canviar-la?")) return; }
+    await writeFile("cures.json", await seal(c, pw.value), cur.sha);
+    D = c; draft = null; histView(); say(onPages ? "Publicat. Triga un parell de minuts a veure's." : "Desat en mode de prova.");
+  }, "main")));
+  screen(...nodes);
+}
+
+function show() {
+  $("gate").hidden = true; $("app").hidden = false;
+  const nav = document.querySelector("nav"); nav.hidden = false;
+  nav.innerHTML = [["avui","Avui",ICON.sol],["cuidar","Cuidar",ICON.cor],["sos","Emergència",ICON.alerta]]
+    .map(([id,t,i]) => `<button data-go="${id}" class="${id==="sos"?"sos ":""}${tab===id?"on":""}">${i}${t}</button>`).join("");
+  $("app").innerHTML = tab === "avui" ? viewAvui() : tab === "cuidar" ? viewCuidar() : tab === "sos" ? viewSos() : "";
+  $("msg").textContent = "";
+  if (tab === "historial") priv();
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "setup") { D = D || {}; tab = "historial"; show(); document.querySelector("nav").hidden = true; return; }
+  if (!D) return;
+  if (b.dataset.id) {
+    const d = fets(), id = b.dataset.id;
+    localStorage.setItem("uli_rutina", JSON.stringify({dia:avui(), ids: d.includes(id) ? d.filter(x => x!==id) : [...d,id]}));
+    show();
+  } else if (b.dataset.go === "lock") {
+    await store("del"); pass = token = ""; entries = []; draft = null; D = null; tab = "avui"; $("app").innerHTML = ""; $("app").hidden = true;
+    document.querySelector("nav").hidden = true; $("gate").hidden = false;
+  } else if (b.dataset.go) { tab = b.dataset.go; show(); scrollTo(0,0); }
+});
+</script>
+</body>
+</html>
