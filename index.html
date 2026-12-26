@@ -78,7 +78,6 @@ label.f{display:block;font-size:13px;color:var(--muted);margin-top:12px}
    <button class="main" id="go">Entrar</button>
   </form>
   <p id="err" role="alert"></p>
-  <button class="link" id="setup" hidden>Configurar l'app</button>
  </div>
  <div id="app" hidden></div>
  <p id="msg" role="alert" style="color:var(--warnink);margin-top:12px"></p>
@@ -86,11 +85,11 @@ label.f{display:block;font-size:13px;color:var(--muted);margin-top:12px}
 <nav hidden></nav>
 <script>
 
-const ICON = {sol:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>`, cor:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C6 16.5 3.5 13.2 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 3.6-2.5 6.9-8.5 10.9Z"/></svg>`, alerta:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 20H3Z"/><path d="M12 10v4.2M12 17.2v.3"/></svg>`, cadenat:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`, fet:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 7"/></svg>`, bol:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c1-1.6 3-1.6 4 0M13 7c1-1.6 3-1.6 4 0"/></svg>`, llauna:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="6" ry="2.4"/><path d="M6 6v12c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V6"/></svg>`, telefon:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>`};
+const ICON = {sol:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>`, cor:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C6 16.5 3.5 13.2 3.5 9.6A4.6 4.6 0 0 1 12 6a4.6 4.6 0 0 1 8.5 3.6c0 3.6-2.5 6.9-8.5 10.9Z"/></svg>`, alerta:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 21 20H3Z"/><path d="M12 10v4.2M12 17.2v.3"/></svg>`, cadenat:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>`, fet:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 7"/></svg>`, bol:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16a8 8 0 0 1-16 0Z"/><path d="M8 7c1-1.6 3-1.6 4 0M13 7c1-1.6 3-1.6 4 0"/></svg>`, llauna:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="6" ry="2.4"/><path d="M6 6v12c0 1.3 2.7 2.4 6 2.4s6-1.1 6-2.4V6"/></svg>`, rellotge:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>`, telefon:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8 10a12 12 0 0 0 6 6l1.5-2.5L20 15v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>`};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
-let D = null, tab = "avui";
+let D = null, tab = "avui", KEY = null, SALT = "";
 
 /* Clau recordada: es desa la clau (no extraïble), mai la contrasenya */
 const db = () => new Promise((ok, ko) => { const r = indexedDB.open("uli",1); r.onupgradeneeded = () => r.result.createObjectStore("k"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); });
@@ -109,7 +108,7 @@ async function paquet() {
 }
 async function derive(pass, p) {
   const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveKey"]);
-  return crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(p.salt), iterations:p.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["decrypt"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(p.salt), iterations:p.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
 }
 const decrypt = async (key, p) => JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM", iv:unb64(p.iv)}, key, unb64(p.data))));
 
@@ -117,7 +116,7 @@ $("f").onsubmit = async e => {
   e.preventDefault(); $("err").textContent = ""; $("go").disabled = true; $("go").textContent = "Obrint…";
   try {
     const p = await paquet(), key = await derive($("pw").value, p);
-    D = await decrypt(key, p);
+    D = await decrypt(key, p); KEY = key; SALT = p.salt; await loadToken();
     if ($("keep").checked) await store("put", {key, salt:p.salt, fins:Date.now()+30*864e5}); else await store("del");
     $("pw").value = ""; show();
   } catch (x) {
@@ -128,10 +127,9 @@ $("f").onsubmit = async e => {
 };
 
 (async () => {
-  try { await paquet(); } catch { $("setup").hidden = false; }
   const s = await store("get");
-  if (!s || s.fins < Date.now()) return s && store("del");
-  try { const p = await paquet(); if (p.salt === s.salt) { D = await decrypt(s.key, p); show(); } } catch {}
+  if (!s || s.fins < Date.now() || !s.key.usages.includes("encrypt")) return s && store("del");
+  try { const p = await paquet(); if (p.salt === s.salt) { D = await decrypt(s.key, p); KEY = s.key; SALT = p.salt; await loadToken(); show(); } } catch {}
 })();
 
 function edat(iso) {
@@ -147,7 +145,7 @@ function viewAvui() {
   const g = D.gat, done = fets();
   return `<div class="hero">${D.foto ? `<img src="${esc(D.foto)}" alt="${esc(g.nom)}">` : ""}<div><h1>${esc(g.nom)}</h1>
     <p>${edat(g.naixement)} · ${esc(g.sexe)} esterilitzat<br>Actualitzat el ${new Date(D.actualitzat).toLocaleDateString("ca",{day:"numeric",month:"long"})}</p></div>
-    <button class="lock" data-go="historial" aria-label="Historial">${ICON.cadenat}</button></div>
+    </div>
   <h2>Rutina d'avui<span>${D.rutina.filter(r => done.includes(r.id)).length} DE ${D.rutina.length}</span></h2>
   <div class="card">${D.rutina.map(r => `<button class="row" data-id="${esc(r.id)}" aria-pressed="${done.includes(r.id)}"><span class="box">${ICON.fet}</span><span><b>${esc(r.titol)}</b><small>${esc(r.detall)}</small></span>${r.hora ? `<time>${esc(r.hora)}</time>` : ""}</button>`).join("")}</div>
   <h2>Compte amb</h2>
@@ -177,47 +175,53 @@ const onPages = location.hostname.endsWith(".github.io");
 const owner = location.hostname.split(".")[0], repo = location.pathname.split("/")[1] || location.hostname;
 const API = `https://api.github.com/repos/${owner}/${repo}`;
 const TIPUS = ["Veterinari","Vacuna","Desparasitació","Pes","Medicació","Document","Nota"];
-let pass = "", token = "", entries = [], filter = "Tot", draft = null;
+let token = "", filter = "Tot", draft = null;
+const canEdit = () => !onPages || !!token;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const say = t => $("msg").textContent = t || "";
 const b64 = a => { let s = ""; new Uint8Array(a).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
-async function seal(obj, pw) {
-  const p = {v:1, iter:600000, salt:b64(crypto.getRandomValues(new Uint8Array(16))), iv:b64(crypto.getRandomValues(new Uint8Array(12)))};
-  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(pw), "PBKDF2", false, ["deriveKey"]);
-  const key = await crypto.subtle.deriveKey({name:"PBKDF2", salt:unb64(p.salt), iterations:p.iter, hash:"SHA-256"}, base, {name:"AES-GCM", length:256}, false, ["encrypt"]);
-  p.data = b64(await crypto.subtle.encrypt({name:"AES-GCM", iv:unb64(p.iv)}, key, new TextEncoder().encode(JSON.stringify(obj))));
-  return p;
+async function encrypt(obj, key, salt) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({name:"AES-GCM", iv}, key, new TextEncoder().encode(JSON.stringify(obj)));
+  return {v:1, iter:600000, salt, iv:b64(iv), data:b64(data)};
 }
-/* l'historial antic no desava "iter" */
-const unseal = async (p, pw) => decrypt(await derive(pw, {iter:600000, ...p}), p);
+async function saveToken() { localStorage.setItem("uli_token", JSON.stringify(await encrypt(token, KEY, SALT))); }
+async function loadToken() { try { token = await decrypt(KEY, JSON.parse(localStorage.getItem("uli_token"))); } catch { token = ""; } }
 const gh = async (path, opts = {}) => {
   const r = await fetch(API+path, {cache:"no-store", ...opts, headers:{Accept:"application/vnd.github+json", ...(token && {Authorization:"Bearer "+token})}});
-  if (r.status === 401 && token) { token = ""; localStorage.removeItem("uli_clau"); throw new Error("La clau ha caducat o no és vàlida. Torna a l'Historial i enganxa'n una de nova."); }
+  if (r.status === 401 && token) { token = ""; localStorage.removeItem("uli_token"); throw new Error("La clau ha caducat o no és vàlida. Torna a l'Historial i enganxa'n una de nova."); }
   return r;
 };
-async function readFile(name) {
-  if (!onPages) return {text: localStorage.getItem(name === "cures.json" ? "uli_cures_prova" : "uli_prova")};
-  const r = token ? await gh("/contents/"+name) : await fetch(name, {cache:"no-store"});
-  if (r.status === 404) return {text:null};
-  if (!r.ok) throw new Error("No s'ha pogut llegir ("+r.status+")");
-  if (!token) return {text: await r.text()};
-  const j = await r.json();
-  const raw = j.content ? atob(j.content.replace(/\s/g,"")) : await (await fetch(name, {cache:"no-store"})).text();
-  return {text: raw, sha: j.sha};
+/* Llegeix l'última versió publicada, aplica el canvi i la torna a xifrar.
+   Mateixa contrasenya (mateix salt) i IV nou a cada desada; newPass la canvia. */
+async function save(change, newPass) {
+  let p, sha;
+  if (!onPages) p = await paquet();
+  else {
+    if (!token) throw new Error("Primer activa l'edició en aquest dispositiu.");
+    const r = await gh("/contents/cures.json");
+    if (!r.ok) throw new Error("No s'ha pogut llegir ("+r.status+")");
+    const j = await r.json(); sha = j.sha;
+    p = JSON.parse(j.content ? atob(j.content.replace(/\s/g,"")) : await (await fetch("cures.json",{cache:"no-store"})).text());
+  }
+  if (p.salt !== SALT) throw new Error("La contrasenya ha canviat. Bloqueja l'app i torna a entrar.");
+  const next = change(await decrypt(KEY, p));
+  let key = KEY, salt = SALT;
+  if (newPass) { salt = b64(crypto.getRandomValues(new Uint8Array(16))); key = await derive(newPass, {salt, iter:600000}); }
+  const text = JSON.stringify(await encrypt(next, key, salt));
+  if (!onPages) localStorage.setItem("uli_cures_prova", text);
+  else {
+    const r = await gh("/contents/cures.json", {method:"PUT", body:JSON.stringify({message:"Actualització", content:btoa(text), sha})});
+    if (!r.ok) throw new Error("No s'ha pogut desar ("+r.status+"). Revisa la clau.");
+  }
+  D = next;
+  if (newPass) {
+    KEY = key; SALT = salt;
+    if (await store("get")) await store("put", {key, salt, fins:Date.now()+30*864e5});
+    if (token) await saveToken();
+  }
 }
-async function writeFile(name, obj, sha) {
-  const text = JSON.stringify(obj);
-  if (!onPages) return localStorage.setItem(name === "cures.json" ? "uli_cures_prova" : "uli_prova", text);
-  const r = await gh("/contents/"+name, {method:"PUT", body:JSON.stringify({message:"Actualització", content:btoa(text), sha})});
-  if (!r.ok) throw new Error("No s'ha pogut desar ("+r.status+"). Revisa la clau.");
-}
-async function saveHist(change) {
-  if (onPages && !token) throw new Error("Primer activa l'edició en aquest mòbil.");
-  const cur = await readFile("historial.json");
-  const list = change(cur.text ? await unseal(JSON.parse(cur.text), pass) : []);
-  await writeFile("historial.json", await seal(list, pass), cur.sha);
-  entries = list;
-}
+const saveHist = change => save(c => ({...c, historial: change(c.historial || [])}));
 async function run(button, fn) {
   say(""); button.disabled = true;
   try { await fn(); } catch (e) { say(e.name === "OperationError" ? "Contrasenya incorrecta" : e.message); }
@@ -225,36 +229,17 @@ async function run(button, fn) {
 }
 const field = (label, input) => { input.classList.add("in"); return el("label",{className:"f"}, label, input); };
 const button = (text, fn, cls = "btn") => { const b = el("button",{type:"button",className:cls,textContent:text}); b.onclick = () => run(b, fn); return b; };
-const back = () => button("‹ Enrere", async () => { if (!D?.gat) return location.reload(); tab = "avui"; show(); }, "link");
 const screen = (...n) => $("app").replaceChildren(...n);
 
-async function priv() {
-  if (pass) return histView();
-  screen(back(), el("h2",{textContent:"Zona privada"}));
-  const exists = !!(await readFile("historial.json")).text;
-  const p = el("input",{type:"password",required:true}), p2 = el("input",{type:"password"});
-  const ok = el("button",{className:"main",textContent: exists ? "Obrir" : "Crear", style:"width:100%;margin-top:14px"});
-  const f = el("form",{}, field(exists ? "La teva contrasenya (la de l'historial)" : "Crea la teva contrasenya (12 caràcters o més; no es pot recuperar)", p));
-  if (!exists) f.append(field("Repeteix-la", p2));
-  f.append(ok);
-  f.onsubmit = ev => { ev.preventDefault(); run(ok, async () => {
-    if (!exists && (p.value.length < 12 || p.value !== p2.value)) throw new Error("Han de coincidir i tenir 12 caràcters o més.");
-    const cur = await readFile("historial.json");
-    entries = cur.text ? await unseal(JSON.parse(cur.text), p.value) : [];
-    pass = p.value;
-    const saved = localStorage.getItem("uli_clau");
-    if (saved) try { token = await unseal(JSON.parse(saved), pass); } catch { token = ""; }
-    histView();
-  }); };
-  $("app").append(f);
-}
-
 function histView() {
-  const d = s => s.split("-").reverse().join("/");
-  const nodes = [back(), el("h2",{textContent:"Historial"})];
+  const d = s => s.split("-").reverse().join("/"), edit = canEdit();
+  const entries = D.historial || [];
+  const nodes = [el("h2",{textContent:"Historial"})];
   if (!onPages) nodes.push(el("p",{textContent:"Mode de prova: es desa només en aquest navegador."}));
-  nodes.push(el("div",{className:"chips"}, button("+ Afegir", async () => entryForm()), button("Editar les cures", async () => editCures())));
-  nodes.push(el("div",{className:"chips"}, ...["Tot",...TIPUS].map(t => button(t, async () => { filter = t; histView(); }, "btn"+(t===filter?" on":"")))));
+  if (edit) nodes.push(el("div",{className:"chips"}, button("+ Afegir", async () => entryForm()), button("Editar les cures", async () => editCures())));
+  const used = TIPUS.filter(t => entries.some(x => x.type === t || (t === "Pes" && x.kg)));
+  if (used.length > 1) nodes.push(el("div",{className:"chips"}, ...["Tot",...used].map(t => button(t, async () => { filter = t; histView(); }, "btn"+(t===filter?" on":"")))));
+  if (!used.includes(filter)) filter = "Tot";
   const list = entries.filter(x => filter==="Tot" || x.type===filter || (filter==="Pes" && x.kg)).sort((a,b) => b.date.localeCompare(a.date));
   if (!list.length) nodes.push(el("p",{textContent:"Encara no hi ha entrades."}));
   for (const x of list) {
@@ -262,24 +247,28 @@ function histView() {
     if (x.notes) c.append(el("p",{textContent:x.notes}));
     if (x.kg) c.append(el("p",{textContent:x.kg+" kg"}));
     if (x.next) c.append(el("small",{textContent:"Pròxima: "+d(x.next)}));
-    c.append(button("Editar", async () => entryForm(x), "link"), " ", button("Esborrar", async () => { if (confirm("Esborrar aquesta entrada?")) { await saveHist(l => l.filter(y => y.id !== x.id)); histView(); } }, "link"));
+    if (edit) c.append(button("Editar", async () => entryForm(x), "link"), " ", button("Esborrar", async () => { if (confirm("Esborrar aquesta entrada?")) { await saveHist(l => l.filter(y => y.id !== x.id)); histView(); } }, "link"));
     nodes.push(c);
   }
-  const file = el("input",{type:"file",accept:".json",hidden:true});
-  file.onchange = () => run(file, async () => {
-    const inn = await unseal(JSON.parse(await file.files[0].text()), pass);
-    await saveHist(l => [...l.filter(a => !inn.some(b => b.id === a.id)), ...inn]); histView();
-  });
-  nodes.push(el("div",{className:"chips"}, button("Exportar còpia", async () => {
-    el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(await seal(entries, pass))])), download:"uli-historial-copia.json"}).click();
-  }), button("Importar còpia", async () => file.click()), file));
-  if (onPages && !token) {
+  if (edit) {
+    const file = el("input",{type:"file",accept:".json",hidden:true});
+    file.onchange = () => run(file, async () => {
+      const p = JSON.parse(await file.files[0].text());
+      const key = p.salt === SALT ? KEY : await derive(prompt("Contrasenya d'aquesta còpia") || "", p);
+      const inn = await decrypt(key, p);
+      await saveHist(l => [...l.filter(x => !inn.some(y => y.id === x.id)), ...inn]); histView();
+    });
+    nodes.push(el("div",{className:"chips"}, button("Exportar còpia", async () => {
+      el("a",{href:URL.createObjectURL(new Blob([JSON.stringify(await encrypt(entries, KEY, SALT))])), download:"uli-historial-copia.json"}).click();
+    }), button("Importar còpia", async () => file.click()), file));
+  } else {
     const t = el("input",{type:"password",autocomplete:"off"});
-    nodes.push(field("Clau d'accés de GitHub (per poder desar)", t), button("Activar l'edició", async () => {
+    const box = el("div",{hidden:true}, field("Clau d'accés de GitHub", t), button("Activar", async () => {
       token = t.value.trim();
       if (!(await gh("")).ok) { token = ""; throw new Error("La clau no funciona amb aquest repositori."); }
-      localStorage.setItem("uli_clau", JSON.stringify(await seal(token, pass))); histView();
+      await saveToken(); histView();
     }));
+    nodes.push(button("Activar l'edició en aquest dispositiu", async () => { box.hidden = false; }, "link"), box);
   }
   screen(...nodes);
 }
@@ -299,13 +288,8 @@ function entryForm(x = {}) {
 
 const lines = s => s.split("\n").map(x => x.trim()).filter(Boolean);
 function editCures() {
-  const c = draft || (D?.gat ? structuredClone(D) : null);
+  const c = draft || structuredClone(D);
   const top = [button("‹ Historial", async () => { draft = null; histView(); }, "link"), el("h2",{textContent:"Editar les cures"})];
-  if (!c) {
-    const file = el("input",{type:"file",accept:".json"});
-    file.onchange = () => run(file, async () => { const j = JSON.parse(await file.files[0].text()); if (!j.gat || !j.rutina) throw new Error("Aquest fitxer no és el de contingut."); draft = j; editCures(); });
-    return screen(...top, field("Primer cop: tria el fitxer uli-contingut.json", file));
-  }
   const apply = [], nodes = [...top];
   const add = (label, value, set, rows) => {
     const i = el(rows ? "textarea" : "input", {value:value || ""}); if (rows) i.rows = rows;
@@ -327,17 +311,12 @@ function editCures() {
   }
   add("L'essencial en una emergència", e.essencial, v => e.essencial = v);
   add("On és el transportí", e.transporti, v => e.transporti = v); list("Quan preocupar-se", e.preocupa, v => e.preocupa = v);
-  const pw = el("input",{type:"password"});
-  nodes.push(field("Contrasenya del cuidador (16 caràcters o més)", pw), el("div",{className:"chips"}, button("Xifrar i publicar", async () => {
-    if (pw.value.length < 16) throw new Error("La contrasenya del cuidador ha de tenir 16 caràcters o més.");
-    if (pw.value === pass) throw new Error("Ha de ser diferent de la teva.");
-    if (onPages && !token) throw new Error("Primer activa l'edició a l'Historial.");
+  const pw = el("input",{type:"password",autocomplete:"new-password"});
+  nodes.push(field("Canviar la contrasenya (opcional, 16 caràcters o més)", pw), el("div",{className:"chips"}, button("Desar i publicar", async () => {
+    if (pw.value && pw.value.length < 16) throw new Error("La contrasenya ha de tenir 16 caràcters o més.");
     apply.forEach(f => f()); c.actualitzat = avui();
-    const cur = await readFile("cures.json");
-    if (cur.text) { let same = true; try { await unseal(JSON.parse(cur.text), pw.value); } catch { same = false; }
-      if (!same && !confirm("No és la contrasenya actual del cuidador. Vols canviar-la?")) return; }
-    await writeFile("cures.json", await seal(c, pw.value), cur.sha);
-    D = c; draft = null; histView(); say(onPages ? "Publicat. Triga un parell de minuts a veure's." : "Desat en mode de prova.");
+    await save(last => ({...c, historial: last.historial}), pw.value);
+    draft = null; histView(); say(onPages ? "Publicat." : "Desat en mode de prova.");
   }, "main")));
   screen(...nodes);
 }
@@ -345,22 +324,21 @@ function editCures() {
 function show() {
   $("gate").hidden = true; $("app").hidden = false;
   const nav = document.querySelector("nav"); nav.hidden = false;
-  nav.innerHTML = [["avui","Avui",ICON.sol],["cuidar","Cuidar",ICON.cor],["sos","Emergència",ICON.alerta]]
+  nav.innerHTML = [["avui","Avui",ICON.sol],["cuidar","Cuidar",ICON.cor],["historial","Historial",ICON.rellotge],["sos","Emergència",ICON.alerta]]
     .map(([id,t,i]) => `<button data-go="${id}" class="${id==="sos"?"sos ":""}${tab===id?"on":""}">${i}${t}</button>`).join("");
   $("app").innerHTML = tab === "avui" ? viewAvui() : tab === "cuidar" ? viewCuidar() : tab === "sos" ? viewSos() : "";
   $("msg").textContent = "";
-  if (tab === "historial") priv();
+  if (tab === "historial") histView();
 }
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
-  if (b.id === "setup") { D = D || {}; tab = "historial"; show(); document.querySelector("nav").hidden = true; return; }
   if (!D) return;
   if (b.dataset.id) {
     const d = fets(), id = b.dataset.id;
     localStorage.setItem("uli_rutina", JSON.stringify({dia:avui(), ids: d.includes(id) ? d.filter(x => x!==id) : [...d,id]}));
     show();
   } else if (b.dataset.go === "lock") {
-    await store("del"); pass = token = ""; entries = []; draft = null; D = null; tab = "avui"; $("app").innerHTML = ""; $("app").hidden = true;
+    await store("del"); token = ""; KEY = null; draft = null; D = null; tab = "avui"; $("app").innerHTML = ""; $("app").hidden = true;
     document.querySelector("nav").hidden = true; $("gate").hidden = false;
   } else if (b.dataset.go) { tab = b.dataset.go; show(); scrollTo(0,0); }
 });
