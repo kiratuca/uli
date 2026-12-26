@@ -190,7 +190,11 @@ async function seal(obj, pw) {
 }
 /* l'historial antic no desava "iter" */
 const unseal = async (p, pw) => decrypt(await derive(pw, {iter:600000, ...p}), p);
-const gh = (path, opts = {}) => fetch(API+path, {cache:"no-store", ...opts, headers:{Accept:"application/vnd.github+json", ...(token && {Authorization:"Bearer "+token})}});
+const gh = async (path, opts = {}) => {
+  const r = await fetch(API+path, {cache:"no-store", ...opts, headers:{Accept:"application/vnd.github+json", ...(token && {Authorization:"Bearer "+token})}});
+  if (r.status === 401 && token) { token = ""; localStorage.removeItem("uli_clau"); throw new Error("La clau ha caducat o no és vàlida. Torna a l'Historial i enganxa'n una de nova."); }
+  return r;
+};
 async function readFile(name) {
   if (!onPages) return {text: localStorage.getItem(name === "cures.json" ? "uli_cures_prova" : "uli_prova")};
   const r = token ? await gh("/contents/"+name) : await fetch(name, {cache:"no-store"});
